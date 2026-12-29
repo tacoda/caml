@@ -1,0 +1,372 @@
+---
+title: "caml"
+seo_title: "caml · build CLI apps from a declarative caml.yaml file"
+description: "caml turns well-documented YAML tasks into a runnable CLI. Inspired by make and just, but YAML-driven. Install, quickstart, and the full caml.yaml reference."
+social_title: "caml · build CLI apps from a declarative caml.yaml file"
+social_description: "caml turns well-documented YAML tasks into a runnable CLI. Inspired by make and just, but YAML-driven."
+twitter_description: "caml turns well-documented YAML tasks into a runnable CLI. Inspired by make and just, but YAML-driven."
+og_type: "website"
+no_favicon: true
+theme_colors:
+  - content: "#F6F7F9"
+    media: "(prefers-color-scheme: light)"
+  - content: "#12151A"
+    media: "(prefers-color-scheme: dark)"
+head_script: "try{var t=localStorage.getItem('caml-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}"
+voice_register: "informational"
+voice_english: "ste"
+voice_first_person: "exempt: reference material for caml.yaml keys and built-in commands; every claim on this page comes from the repository, not from me"
+styles:
+  - "ledger/landing.css"
+---
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="railnav">
+  <div class="railnav-inner">
+    <a class="wordmark" href="./">caml</a>
+    <nav class="navlist" aria-label="Sections">
+      <ul>
+        <li><a href="#install">install</a></li>
+        <li><a href="#quickstart">quickstart</a></li>
+        <li><a href="#features">features</a></li>
+        <li><a href="#reference">reference</a></li>
+        <li><a href="#commands">commands</a></li>
+      </ul>
+    </nav>
+    <button class="toggle" id="theme-toggle" type="button" aria-pressed="false">theme</button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="sheet">
+
+    <!-- ============ masthead ============ -->
+    <header class="masthead">
+      <p class="eyebrow">Ruby gem</p>
+      <h1>Build CLI apps from a declarative <span class="val">caml.yaml</span> file.</h1>
+
+      <p class="lede">
+        caml turns well-documented YAML tasks into a runnable CLI.
+        <code>make</code> and <code>just</code> inspired it, but the tasks live in YAML.
+        Give a task a name, a <code>desc</code>, and an <code>execute</code> shell command,
+        then run <code>caml</code> to list every task with its description. caml does not
+        track file timestamps, so it never skips work that is already done. Treat it as a
+        task runner, not a build system.
+      </p>
+
+      <dl class="kv facts">
+        <dt>version</dt><dd>1.0.0</dd>
+        <dt>ruby</dt><dd>3.0 or newer</dd>
+        <dt>license</dt><dd>MIT</dd>
+        <dt>install</dt><dd>gem install caml</dd>
+      </dl>
+
+      <div class="actions">
+        <a class="btn btn-fill" href="#quickstart">Quickstart</a>
+        <a class="btn" href="#reference">Read the reference</a>
+      </div>
+    </header>
+
+    <!-- ============ install ============ -->
+    <section id="install" aria-labelledby="install-title">
+      <h2 id="install-title">install</h2>
+      <p class="sub">caml ships as a Ruby gem and needs Ruby 3.0 or newer.</p>
+<pre><code>gem install caml</code></pre>
+      <p class="sub">To pin caml to one project instead, add it to that project's <code>Gemfile</code>.</p>
+<pre><code>gem 'caml'</code></pre>
+    </section>
+
+    <!-- ============ quickstart ============ -->
+    <section id="quickstart" aria-labelledby="quickstart-title">
+      <h2 id="quickstart-title">quickstart</h2>
+      <p class="sub">
+        Run <code>caml init</code> first, because it writes the starter
+        <code>caml.yaml</code> that the next two commands read.
+      </p>
+<pre><code>gem install caml
+caml init       <span class="c"># scaffold a starter caml.yaml</span>
+caml            <span class="c"># list tasks</span>
+caml hello      <span class="c"># run the starter task</span></code></pre>
+      <div class="callout">
+        <p>
+          If a <code>caml.yaml</code> already exists, caml refuses to overwrite it and
+          exits 1. Rename the old file, then retry.
+        </p>
+      </div>
+      <p class="sub">
+        The scaffold holds one task, <code>hello</code>. Open the file, replace that task
+        with a real one, then read the <a href="#reference">reference</a> for every key a
+        task accepts.
+      </p>
+    </section>
+
+    <!-- ============ features ============ -->
+    <section id="features" aria-labelledby="features-title">
+      <h2 id="features-title">features</h2>
+      <p class="sub">You declare commands. caml builds the CLI around them on every run.</p>
+      <dl class="kv features">
+        <dt>declarative</dt>
+        <dd>Define your commands in YAML. Every top-level key in the file is a task.</dd>
+
+        <dt>three keys</dt>
+        <dd>A task needs a name, a <code>desc</code>, and an <code>execute</code> shell command. It needs nothing else.</dd>
+
+        <dt>read on every run</dt>
+        <dd>caml reads <code>caml.yaml</code> and registers the commands each time you invoke it. No build step. No cache to clear.</dd>
+      </dl>
+    </section>
+
+    <!-- ============ reference ============ -->
+    <section id="reference" aria-labelledby="reference-title">
+      <h2 id="reference-title">reference</h2>
+      <p class="sub">
+        Each topic below shows the YAML first and then explains it, so you can skim the
+        blocks and stop where the shape matches your problem. Copy any example as it stands.
+      </p>
+
+      <nav aria-label="Reference contents">
+        <ol class="toc">
+          <li><a href="#tasks">Tasks</a></li>
+          <li><a href="#multiline">Multi-line execute</a></li>
+          <li><a href="#arguments">Arguments</a></li>
+          <li><a href="#options">Options</a></li>
+          <li><a href="#dispatch">Option-driven dispatch</a></li>
+          <li><a href="#aliases">Aliases</a></li>
+          <li><a href="#dependencies">Dependencies</a></li>
+          <li><a href="#discovery">Discovery</a></li>
+          <li><a href="#commands">Built-in commands</a></li>
+        </ol>
+      </nav>
+
+      <article class="topic" id="tasks" aria-labelledby="tasks-title">
+        <h3 id="tasks-title">Tasks</h3>
+        <div class="node">
+<pre><code><span class="k">test</span>:
+  <span class="k">desc</span>: Run the test suite
+  <span class="k">execute</span>: bundle exec rspec</code></pre>
+        </div>
+        <p>
+          Each top-level key is a task. A task has a <code>desc</code> and an
+          <code>execute</code> shell command. Run <code>caml</code> or <code>caml help</code>
+          to list every task with its description.
+        </p>
+      </article>
+
+      <article class="topic" id="multiline" aria-labelledby="multiline-title">
+        <h3 id="multiline-title">Multi-line execute</h3>
+        <div class="node">
+<pre><code><span class="k">setup</span>:
+  <span class="k">desc</span>: Install and migrate
+  <span class="k">execute</span>:
+    - bundle install
+    - bin/rails db:migrate</code></pre>
+        </div>
+        <p>
+          Pass a list to run several steps. Steps run with fail-fast semantics, so the
+          first non-zero exit aborts the task.
+        </p>
+      </article>
+
+      <article class="topic" id="arguments" aria-labelledby="arguments-title">
+        <h3 id="arguments-title">Arguments</h3>
+        <div class="node">
+<pre><code><span class="k">greet</span>:
+  <span class="k">desc</span>: Say hello to someone
+  <span class="k">args</span>:
+    <span class="k">name</span>:
+      <span class="k">desc</span>: Person to greet
+      <span class="k">type</span>: string
+  <span class="k">execute</span>: echo Hello, {{name}}!</code></pre>
+<pre><code>caml greet world
+<span class="c"># Hello, world!</span></code></pre>
+        </div>
+        <p>
+          Positional arguments substitute into the <code>execute</code> template through
+          <code>{{name}}</code>. caml shell-escapes every value it substitutes.
+        </p>
+      </article>
+
+      <article class="topic" id="options" aria-labelledby="options-title">
+        <h3 id="options-title">Options</h3>
+        <div class="node">
+<pre><code><span class="k">build</span>:
+  <span class="k">desc</span>: Build the project
+  <span class="k">opts</span>:
+    <span class="k">target</span>:
+      <span class="k">type</span>: string
+      <span class="k">default</span>: dist
+      <span class="k">aliases</span>:
+        - t
+      <span class="k">desc</span>: Output directory
+    <span class="k">verbose</span>:
+      <span class="k">type</span>: boolean
+      <span class="k">aliases</span>:
+        - v
+      <span class="k">desc</span>: Print verbose output
+  <span class="k">execute</span>: make build TARGET={{target}}</code></pre>
+<pre><code>caml build --target release
+caml build -t release -v</code></pre>
+        </div>
+        <p>
+          An option is a flag with a <code>type</code>. It also takes optional
+          <code>aliases</code>, a <code>default</code> value, and an override
+          <code>execute</code>.
+        </p>
+      </article>
+
+      <article class="topic" id="dispatch" aria-labelledby="dispatch-title">
+        <h3 id="dispatch-title">Option-driven dispatch</h3>
+        <div class="node">
+<pre><code><span class="k">start</span>:
+  <span class="k">desc</span>: Start the app
+  <span class="k">opts</span>:
+    <span class="k">background</span>:
+      <span class="k">type</span>: boolean
+      <span class="k">aliases</span>:
+        - b
+      <span class="k">desc</span>: Run as a daemon
+      <span class="k">execute</span>: app start --daemon
+  <span class="k">execute</span>: app start</code></pre>
+<pre><code>caml start                <span class="c"># app start</span>
+caml start --background   <span class="c"># app start --daemon</span></code></pre>
+        </div>
+        <p>
+          When a boolean option carries its own <code>execute</code>, that command runs
+          instead of the task's default.
+        </p>
+      </article>
+
+      <article class="topic" id="aliases" aria-labelledby="aliases-title">
+        <h3 id="aliases-title">Aliases</h3>
+        <div class="node">
+<pre><code><span class="k">test</span>:
+  <span class="k">desc</span>: Run the test suite
+  <span class="k">aliases</span>:
+    - t
+  <span class="k">execute</span>: bundle exec rspec</code></pre>
+<pre><code>caml t   <span class="c"># same as caml test</span></code></pre>
+        </div>
+        <p>Add shortcut names for a task with <code>aliases</code>.</p>
+      </article>
+
+      <article class="topic" id="dependencies" aria-labelledby="dependencies-title">
+        <h3 id="dependencies-title">Dependencies</h3>
+        <div class="node">
+<pre><code><span class="k">test</span>:
+  <span class="k">desc</span>: Run tests
+  <span class="k">execute</span>: bundle exec rspec
+
+<span class="k">lint</span>:
+  <span class="k">desc</span>: Check style
+  <span class="k">execute</span>: bundle exec rubocop
+
+<span class="k">ci</span>:
+  <span class="k">desc</span>: Lint and test
+  <span class="k">needs</span>:
+    - lint
+    - test</code></pre>
+<pre><code>caml ci   <span class="c"># runs lint, then test</span></code></pre>
+        </div>
+        <p>
+          A task can declare prerequisites with <code>needs</code>. Dependencies run in
+          declared order, each at most once per invocation, and a failure aborts the run.
+        </p>
+        <p>
+          A task with only <code>needs:</code> and no <code>execute</code> is a pure
+          orchestrator, which is useful for grouping.
+        </p>
+      </article>
+
+      <article class="topic" id="discovery" aria-labelledby="discovery-title">
+        <h3 id="discovery-title">Discovery</h3>
+        <p>
+          <code>caml</code> walks up from the current directory to find a
+          <code>caml.yaml</code>, just like <code>git</code>. So you can run it from any
+          subdirectory of your project.
+        </p>
+        <div class="callout">
+          <p>
+            If no <code>caml.yaml</code> sits in the current directory or any parent, caml
+            says so and exits 1. Run <code>caml init</code> to scaffold one.
+          </p>
+        </div>
+      </article>
+
+      <article class="topic" id="commands" aria-labelledby="commands-title">
+        <h3 id="commands-title">Built-in commands</h3>
+        <div class="scroller">
+          <table>
+            <thead>
+              <tr><th scope="col">Command</th><th scope="col">Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>caml init</td><td>Scaffold a starter <code>caml.yaml</code></td></tr>
+              <tr><td>caml --version</td><td>Print the installed version</td></tr>
+              <tr><td>caml help [cmd]</td><td>Show help for a specific task (its args and opts)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+  </div>
+</main>
+
+<footer class="page-foot">
+  <div class="sheet">
+    <ul class="foot-links">
+      <li><a href="https://github.com/tacoda/caml">GitHub</a></li>
+      <li><a href="https://rubygems.org/gems/caml">RubyGems</a></li>
+      <li><a href="https://github.com/tacoda/caml/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/tacoda/caml/blob/main/LICENSE">License</a></li>
+    </ul>
+    <p class="foot-note">caml 1.0.0 · MIT · Ian Johnson</p>
+  </div>
+</footer>
+
+<script>
+// In-page nav without touching the URL. LEDGER has no motion, so the jump is
+// instant. With JS off these stay ordinary anchors and still work.
+document.addEventListener('click', function (event) {
+  var link = event.target.closest('a[href^="#"]');
+  if (!link) return;
+
+  var target = document.getElementById(link.getAttribute('href').slice(1));
+  if (!target) return;
+
+  event.preventDefault();
+  target.scrollIntoView({ block: 'start' });
+
+  if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+  target.focus({ preventScroll: true });
+});
+
+// Theme toggle. The data-theme attribute wins over prefers-color-scheme in both
+// directions; with JS off the media query alone decides.
+(function () {
+  var root = document.documentElement;
+  var button = document.getElementById('theme-toggle');
+  var media = window.matchMedia('(prefers-color-scheme: dark)');
+
+  // The stored theme was already applied by the inline script in <head>.
+  function isDark() {
+    var set = root.getAttribute('data-theme');
+    return set ? set === 'dark' : media.matches;
+  }
+  function sync() {
+    button.setAttribute('aria-pressed', String(isDark()));
+    button.textContent = isDark() ? 'light' : 'dark';
+  }
+
+  button.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('caml-theme', next); } catch (e) {}
+    sync();
+  });
+
+  media.addEventListener('change', sync);
+  sync();
+})();
+</script>
+

@@ -1,0 +1,14 @@
+baseURL = "https://caml.tacoda.dev/"
+title = "caml · build CLI apps from a declarative caml.yaml file"
+disableKinds = ["taxonomy", "term", "RSS", "sitemap", "robotsTXT"]
+disableHugoGeneratorInject = true
+
+[module]
+  [[module.imports]]
+    path = "github.com/tacoda/tacoda-hugo-theme"
+
+[params]
+  style = "ledger"
+
+[security]
+  allowContent = ['^text/html$']
