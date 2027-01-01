@@ -24,3 +24,11 @@ ci:
   needs:
     - lint
     - test
+
+words:
+  desc: Count occurrences of each word in a file
+  args:
+    file:
+      desc: File to scan
+      type: string
+  execute: tr -cs '[:alpha:]' '\n' < {{file}} | tr '[:upper:]' '[:lower:]' | sort | uniq -c | sort -rn
